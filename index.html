@@ -7,46 +7,149 @@
 <title>KIRI — Sound Archive</title>
 
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;background:#090b0a;color:#e5e9e3;
-  font-family:monospace;
+
+* {
+  box-sizing: border-box;
 }
-main{max-width:850px;margin:auto;padding:35px 22px}
-header,footer,.track{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:15px;
+
+body {
+  margin: 0;
+  background: #09090c;
+  color: #e3e3e8;
+  font-family: monospace;
 }
-header{font-size:11px;color:#9bad9b}
-.status{color:#9bc99b}
-.hero{
-  margin-top:65px;height:290px;
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 35px 22px;
+}
+
+header, footer, .track {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+header {
+  font-size: 11px;
+  color: #c0c0c8;
+  letter-spacing: 2px;
+}
+
+.status {
+  color: #ff168d;
+}
+
+.hero {
+  margin-top: 65px;
+  height: 290px;
   background:
-  linear-gradient(0deg,#090b0a,transparent),
-  url('tokyo-night.jpg') center/cover;
-  filter:grayscale(65%);
+    linear-gradient(0deg, #09090c, transparent),
+    url('tokyo-night.jpg') center/cover;
+  filter: grayscale(70%) contrast(1.2);
+  border: 1px solid #55565c;
 }
-h1{font-size:clamp(55px,12vw,105px);
-  letter-spacing:-7px;margin:25px 0 0}
-.jp{color:#9bc99b;font-size:25px}
-.sub{font-size:11px;color:#879187;letter-spacing:3px}
-hr{border:0;border-top:1px solid #293029;margin:30px 0}
-h2{font-size:12px;letter-spacing:4px;color:#9bc99b}
-.track{padding:17px 0;border-bottom:1px solid #202820}
-.track small{display:block;color:#788578;margin-top:6px}
-button{
-  background:none;border:1px solid #526452;
-  color:#b6d4b6;padding:9px 15px;
-  font:inherit;font-size:10px;cursor:pointer;
+
+h1 {
+  font-size: clamp(55px, 12vw, 105px);
+  letter-spacing: -7px;
+  margin: 25px 0 0;
+  color: #f4f4f6;
+  text-shadow: 3px 3px 0 #ff168d;
 }
-button:hover{background:#9bc99b;color:#090b0a}
-footer{margin-top:50px;font-size:10px;color:#687468}
-a{color:#9bc99b;text-decoration:none}
-@media(max-width:500px){
- main{padding:25px 17px}
- .hero{height:210px}
- h1{letter-spacing:-4px}
+
+.jp {
+  color: #ff168d;
+  font-size: 25px;
+  text-shadow: none;
 }
+
+.sub {
+  font-size: 11px;
+  color: #a7a7b0;
+  letter-spacing: 3px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #55565c;
+  margin: 30px 0;
+}
+
+h2 {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #ff168d;
+}
+
+.track {
+  padding: 17px 0;
+  border-bottom: 1px solid #34343b;
+}
+
+.track strong {
+  color: #e6e6eb;
+  letter-spacing: 1px;
+}
+
+.track small {
+  display: block;
+  color: #92929c;
+  margin-top: 6px;
+}
+
+button {
+  background: #ff168d;
+  border: 1px solid #ff168d;
+  color: #09090c;
+  padding: 9px 15px;
+  font: inherit;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+button:hover {
+  background: #c0c0c8;
+  border-color: #fff;
+  color: #09090c;
+  box-shadow: 0 0 15px #ff168d66;
+}
+
+footer {
+  margin-top: 50px;
+  font-size: 10px;
+  color: #888891;
+  letter-spacing: 1px;
+}
+
+a {
+  color: #ff168d;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #fff;
+  text-shadow: 0 0 8px #ff168d;
+}
+
+@media(max-width:500px) {
+  main {
+    padding: 25px 17px;
+  }
+
+  .hero {
+    height: 210px;
+  }
+
+  h1 {
+    letter-spacing: -4px;
+  }
+}
+
 </style>
 </head>
 
