@@ -298,8 +298,7 @@ main {
 }
 
 header,
-footer,
-.track {
+footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -336,7 +335,7 @@ header {
 .hero-image {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
 
   display: block;
   width: 100%;
@@ -353,7 +352,7 @@ header {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 1;
   pointer-events: none;
 
   background: linear-gradient(
@@ -367,7 +366,7 @@ header {
 .hero::after {
   content: "KIRI / TOKYO / 2004";
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   bottom: 15px;
   left: 15px;
 
@@ -379,7 +378,7 @@ header {
 
 .hero-label {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: 15px;
   right: 15px;
 
@@ -438,13 +437,21 @@ h2 {
 
 .track {
   position: relative;
-  padding: 17px 0;
+  padding: 20px 0;
   border-bottom: 1px solid var(--line);
   transition: border-color .2s ease;
 }
 
 .track:hover {
   border-bottom-color: #a52a70;
+}
+
+.track-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 14px;
 }
 
 .track-info {
@@ -456,6 +463,7 @@ h2 {
   color: #e6e6eb;
   letter-spacing: 1px;
   font-size: 12px;
+  line-height: 1.6;
 }
 
 .track small {
@@ -464,83 +472,40 @@ h2 {
   margin-top: 6px;
   font-size: 10px;
   letter-spacing: 1px;
+  line-height: 1.6;
 }
 
-/* =================================
-   AUDIO EQUALIZER
-================================= */
+/* TRACK NUMBER */
 
-.equalizer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  width: 35px;
-  height: 22px;
-  opacity: .25;
-  flex-shrink: 0;
-}
-
-.equalizer i {
-  display: block;
-  width: 3px;
-  height: 4px;
-  background: var(--pink);
-}
-
-.track.playing .equalizer {
-  opacity: 1;
-}
-
-.track.playing .equalizer i {
-  animation: frequency .45s ease-in-out infinite alternate;
-}
-
-.equalizer i:nth-child(2) { animation-delay: .15s; }
-.equalizer i:nth-child(3) { animation-delay: .3s; }
-.equalizer i:nth-child(4) { animation-delay: .1s; }
-.equalizer i:nth-child(5) { animation-delay: .25s; }
-
-@keyframes frequency {
-  from { height: 3px; }
-  to { height: 21px; }
-}
-
-/* =================================
-   BUTTONS
-================================= */
-
-button {
-  background: var(--pink);
-  border: 1px solid var(--pink);
-  color: var(--black);
-  padding: 9px 15px;
-  font: inherit;
+.track-number {
+  color: var(--pink);
   font-size: 10px;
-  font-weight: bold;
-  cursor: pointer;
-  letter-spacing: 1px;
-  transition: .2s ease;
+  letter-spacing: 2px;
   flex-shrink: 0;
 }
 
-button:hover {
-  background: var(--chrome);
-  border-color: white;
-  color: var(--black);
-  box-shadow: 0 0 18px #ff168d88;
-  transform: translateY(-2px);
+/* =================================
+   SOUNDCLOUD EMBED
+================================= */
+
+.soundcloud-track {
+  width: 100%;
+  overflow: hidden;
+  background: #09090c;
+  border: 1px solid #29232b;
+  line-height: 0;
+  transition: border-color .2s ease;
 }
 
-button:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 4px;
+.track:hover .soundcloud-track {
+  border-color: #a52a70;
 }
 
-button:disabled {
-  cursor: wait;
-  opacity: .65;
-  transform: none;
+.soundcloud-track iframe {
+  display: block;
+  width: 100%;
+  height: 166px;
+  border: 0;
 }
 
 /* =================================
@@ -576,20 +541,12 @@ a:hover {
 }
 
 /* =================================
-   AUDIO STATUS
+   ACCESSIBILITY
 ================================= */
 
-.audio-status {
-  min-height: 14px;
-  margin-top: 18px;
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.audio-status.error {
-  color: var(--pink);
+a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
 }
 
 /* =================================
@@ -620,15 +577,19 @@ a:hover {
   }
 
   .track {
-    gap: 10px;
+    padding: 17px 0;
   }
 
   .track strong {
     font-size: 10px;
   }
 
-  .equalizer {
-    width: 27px;
+  .track-heading {
+    gap: 10px;
+  }
+
+  .soundcloud-track iframe {
+    height: 166px;
   }
 
   footer {
@@ -648,19 +609,14 @@ a:hover {
   .light,
   .chrome-grid,
   .noise,
-  .signal-glitch,
-  .track.playing .equalizer i {
+  .signal-glitch {
     animation: none !important;
   }
 
-  button,
   a,
-  .track {
+  .track,
+  .soundcloud-track {
     transition: none;
-  }
-
-  .track.playing .equalizer i {
-    height: 12px;
   }
 }
 </style>
@@ -731,65 +687,91 @@ a:hover {
 
     <h2 id="track-heading">SELECTED TAPES / 2026</h2>
 
-    <div class="track">
-      <div class="track-info">
-        <strong>001 — LAST TRAIN HOME</strong>
-        <small>86 BPM / BOOM BAP</small>
+    <!-- TRACK 001 -->
+
+    <article class="track">
+
+      <div class="track-heading">
+        <div class="track-info">
+          <strong>ILL PHIL & LORENZO — RIPPED GROOVE [VIP REMIX]</strong>
+          <small>ILL PHIL(Phil Dolman) / UNDERGROUND ARCHIVE</small>
+        </div>
+
+        <span class="track-number">001</span>
       </div>
 
-      <div class="equalizer" aria-hidden="true">
-        <i></i><i></i><i></i><i></i><i></i>
+      <div class="soundcloud-track">
+        <iframe
+          title="ILL PHIL and Lorenzo - Ripped Groove VIP Remix"
+          width="100%"
+          height="166"
+          scrolling="no"
+          frameborder="no"
+          allow="autoplay; encrypted-media"
+          loading="lazy"
+          src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A286309626&color=%23ff00ff&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false">
+        </iframe>
       </div>
 
-      <button type="button" data-audio="audio/track01.mp3">
-        PLAY
-      </button>
-    </div>
+    </article>
 
-    <div class="track">
-      <div class="track-info">
-        <strong>002 — CONCRETE GARDEN</strong>
-        <small>74 BPM / LO-FI</small>
+    <!-- TRACK 002 -->
+
+    <article class="track">
+
+      <div class="track-heading">
+        <div class="track-info">
+          <strong>TRI3E & KIRI — OKEH</strong>
+          <small>SOUNDS OF SUMO / UNDERGROUND ARCHIVE</small>
+        </div>
+
+        <span class="track-number">002</span>
       </div>
 
-      <div class="equalizer" aria-hidden="true">
-        <i></i><i></i><i></i><i></i><i></i>
+      <div class="soundcloud-track">
+        <iframe
+          title="Tri3e and Kiri - Okeh"
+          width="100%"
+          height="166"
+          scrolling="no"
+          frameborder="no"
+          allow="autoplay; encrypted-media"
+          loading="lazy"
+          src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A247199571&color=%23ff00ff&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false">
+        </iframe>
       </div>
 
-      <button type="button" data-audio="audio/track02.mp3">
-        PLAY
-      </button>
-    </div>
+    </article>
 
-    <div class="track">
-      <div class="track-info">
-        <strong>003 — AFTER 2:17 AM</strong>
-        <small>92 BPM / EXPERIMENTAL</small>
+    <!-- TRACK 003 -->
+
+    <article class="track">
+
+      <div class="track-heading">
+        <div class="track-info">
+          <strong>KIRI & DOSAGE — DREAMING</strong>
+          <small>.KIRI / UNDERGROUND ARCHIVE</small>
+        </div>
+
+        <span class="track-number">003</span>
       </div>
 
-      <div class="equalizer" aria-hidden="true">
-        <i></i><i></i><i></i><i></i><i></i>
+      <div class="soundcloud-track">
+        <iframe
+          title="Kiri and Dosage - Dreaming"
+          width="100%"
+          height="166"
+          scrolling="no"
+          frameborder="no"
+          allow="autoplay; encrypted-media"
+          loading="lazy"
+          src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A108516982&color=%23ff00ff&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false">
+        </iframe>
       </div>
 
-      <button type="button" data-audio="audio/track03.mp3">
-        PLAY
-      </button>
-    </div>
+    </article>
 
   </section>
-
-  <!-- AUDIO PLAYER -->
-
-  <audio id="player" preload="none"></audio>
-
-  <p
-    class="audio-status"
-    id="audio-status"
-    role="status"
-    aria-live="polite"
-  >
-    SELECT A TRACK TO BEGIN TRANSMISSION.
-  </p>
 
   <hr>
 
@@ -810,199 +792,6 @@ a:hover {
   </footer>
 
 </main>
-
-<!-- =================================
-     AUDIO PLAYER SYSTEM
-================================= -->
-
-<script>
-const player = document.getElementById('player');
-const buttons = [...document.querySelectorAll('.track button')];
-const status = document.getElementById('audio-status');
-
-let activeButton = null;
-let requestId = 0;
-
-/* =================================
-   RESET TRACKS
-================================= */
-
-function resetTracks() {
-  document.querySelectorAll('.track').forEach(track => {
-    track.classList.remove('playing');
-  });
-
-  buttons.forEach(button => {
-    button.textContent = 'PLAY';
-    button.disabled = false;
-  });
-}
-
-/* =================================
-   STATUS
-================================= */
-
-function setStatus(message, isError = false) {
-  status.textContent = message;
-  status.classList.toggle('error', isError);
-}
-
-/* =================================
-   PLAY TRACK
-================================= */
-
-async function playTrack(button) {
-
-  const file = button.dataset.audio;
-
-  if (!file) return;
-
-  /* PAUSE ACTIVE TRACK */
-
-  if (activeButton === button && !player.paused) {
-    player.pause();
-    return;
-  }
-
-  /* NEW TRACK */
-
-  const currentRequest = ++requestId;
-
-  if (activeButton !== button) {
-    player.pause();
-    player.removeAttribute('src');
-    player.load();
-
-    resetTracks();
-
-    activeButton = button;
-    player.src = file;
-  }
-
-  button.disabled = true;
-  button.textContent = 'LOADING';
-
-  setStatus('CONNECTING TO AUDIO SOURCE...');
-
-  try {
-
-    await player.play();
-
-    if (currentRequest !== requestId) return;
-
-    button.disabled = false;
-    button.textContent = 'PAUSE';
-
-    setStatus('NOW PLAYING / ' + file.split('/').pop());
-
-  } catch (error) {
-
-    if (currentRequest !== requestId) return;
-
-    button.disabled = false;
-    button.textContent = 'RETRY';
-
-    setStatus('AUDIO UNAVAILABLE / CHECK FILE SOURCE', true);
-
-    console.error('KIRI audio error:', error);
-
-  }
-
-}
-
-/* =================================
-   BUTTON EVENTS
-================================= */
-
-buttons.forEach(button => {
-  button.addEventListener('click', () => {
-    playTrack(button);
-  });
-});
-
-/* =================================
-   PLAY EVENT
-================================= */
-
-player.addEventListener('play', () => {
-
-  resetTracks();
-
-  if (activeButton) {
-    activeButton.closest('.track').classList.add('playing');
-    activeButton.textContent = 'PAUSE';
-    activeButton.disabled = false;
-  }
-
-});
-
-/* =================================
-   PAUSE EVENT
-================================= */
-
-player.addEventListener('pause', () => {
-
-  if (activeButton) {
-    activeButton.closest('.track').classList.remove('playing');
-    activeButton.textContent = 'PLAY';
-    activeButton.disabled = false;
-  }
-
-});
-
-/* =================================
-   TRACK ENDED
-================================= */
-
-player.addEventListener('ended', () => {
-
-  requestId++;
-
-  resetTracks();
-  activeButton = null;
-
-  setStatus('TRANSMISSION COMPLETE / SELECT ANOTHER TRACK.');
-
-});
-
-/* =================================
-   AUDIO ERROR
-================================= */
-
-player.addEventListener('error', () => {
-
-  if (!activeButton) return;
-
-  activeButton.textContent = 'RETRY';
-  activeButton.disabled = false;
-
-  activeButton.closest('.track').classList.remove('playing');
-
-  setStatus('SIGNAL LOST / AUDIO FILE NOT FOUND.', true);
-
-});
-
-/* =================================
-   BUFFERING
-================================= */
-
-player.addEventListener('waiting', () => {
-
-  if (activeButton) {
-    setStatus('BUFFERING AUDIO TRANSMISSION...');
-  }
-
-});
-
-player.addEventListener('playing', () => {
-
-  if (activeButton) {
-    setStatus('NOW PLAYING / ' + activeButton.dataset.audio.split('/').pop());
-  }
-
-});
-
-</script>
 
 </body>
 </html>
