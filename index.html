@@ -213,10 +213,167 @@ body::after {
   }
 }
 
+/* KIRI / PIRATE SIGNAL 001 */
+
+body {
+  background: #09090c;
+  position: relative;
+  isolation: isolate;
+}
+
+main {
+  position: relative;
+  z-index: 2;
+}
+
+.signal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 50%,
+    #17101b 0%, #09090c 75%);
+}
+
+/* MAGENTA LIGHTS */
+
+.light {
+  position: absolute;
+  width: 55vw;
+  height: 55vw;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: .2;
+  will-change: transform;
+}
+
+.light-one {
+  background: #ff168d;
+  top: -25%;
+  left: -15%;
+  animation: driftOne 13s ease-in-out infinite alternate;
+}
+
+.light-two {
+  background: #a600ff;
+  bottom: -30%;
+  right: -15%;
+  animation: driftTwo 16s ease-in-out infinite alternate;
+}
+
+.light-three {
+  background: #bfc2c8;
+  width: 30vw;
+  height: 30vw;
+  top: 30%;
+  left: 40%;
+  opacity: .09;
+  animation: driftThree 11s ease-in-out infinite alternate;
+}
+
+/* CHROME GRID */
+
+.chrome-grid {
+  position: absolute;
+  inset: 0;
+  opacity: .09;
+  background:
+    linear-gradient(115deg,
+    transparent 45%,
+    #ffffff 49%,
+    transparent 51%);
+  background-size: 180px 180px;
+  mask-image: linear-gradient(
+    transparent, black, transparent
+  );
+}
+
+/* CRT SCANLINES */
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  opacity: .16;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 3px,
+    #ffffff 4px
+  );
+}
+
+/* SIGNAL INTERFERENCE */
+
+.signal-glitch {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 18px,
+    #ff168d 19px,
+    transparent 21px
+  );
+  animation: signalBreak 7s steps(1) infinite;
+}
+
+/* ANIMATION */
+
+@keyframes driftOne {
+  from { transform: translate(0,0); }
+  to { transform: translate(35vw,20vh); }
+}
+
+@keyframes driftTwo {
+  from { transform: translate(0,0); }
+  to { transform: translate(-30vw,-25vh); }
+}
+
+@keyframes driftThree {
+  from { transform: translate(-10vw,0); }
+  to { transform: translate(15vw,-10vh); }
+}
+
+@keyframes signalBreak {
+  0%, 91%, 94%, 100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  92% {
+    opacity: .22;
+    transform: translateX(8px);
+  }
+  93% {
+    opacity: .08;
+    transform: translateX(-12px);
+  }
+  95% {
+    opacity: .18;
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light, .signal-glitch {
+    animation: none;
+  }
+}
+
 </style>
 </head>
 
 <body>
+  <div class="signal-bg">
+  <div class="light light-one"></div>
+  <div class="light light-two"></div>
+  <div class="light light-three"></div>
+  <div class="chrome-grid"></div>
+  <div class="scanlines"></div>
+  <div class="signal-glitch"></div>
+</div>
 <main>
 
 <header>
