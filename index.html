@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#09090c">
 
+<meta name="description" content="KIRI Sound Archive. Independent beats from Setagaya, Tokyo.">
+
 <title>KIRI — Sound Archive</title>
 
 <style>
@@ -21,6 +23,7 @@
   --silver: #858894;
   --black: #09090c;
   --muted: #9999a4;
+  --line: #34343b;
 }
 
 * {
@@ -30,6 +33,7 @@
 html {
   min-height: 100%;
   background: var(--black);
+  scroll-behavior: smooth;
 }
 
 body {
@@ -53,6 +57,7 @@ body {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+
   background:
     radial-gradient(
       ellipse at 50% 50%,
@@ -61,8 +66,6 @@ body {
       #09090c 100%
     );
 }
-
-/* MAGENTA / CHROME LIGHTS */
 
 .light {
   position: absolute;
@@ -80,12 +83,14 @@ body {
   top: -35%;
   left: -20%;
   opacity: .30;
+
   background: radial-gradient(
     circle,
     #ff168d 0%,
     #bd126d 35%,
     transparent 70%
   );
+
   animation: driftOne 14s ease-in-out infinite alternate;
 }
 
@@ -97,12 +102,14 @@ body {
   right: -25%;
   bottom: -40%;
   opacity: .25;
+
   background: radial-gradient(
     circle,
     #9c20ff 0%,
     #54106f 40%,
     transparent 70%
   );
+
   animation: driftTwo 18s ease-in-out infinite alternate;
 }
 
@@ -114,12 +121,14 @@ body {
   top: 20%;
   left: 35%;
   opacity: .17;
+
   background: radial-gradient(
     circle,
     #e4e8f4 0%,
     #858894 30%,
     transparent 70%
   );
+
   animation: driftThree 12s ease-in-out infinite alternate;
 }
 
@@ -133,6 +142,7 @@ body {
   filter: blur(90px);
   background: #ff168d;
   transform: rotate(35deg);
+
   animation: glowPulse 6s ease-in-out infinite alternate;
 }
 
@@ -153,7 +163,16 @@ body {
     );
 
   background-size: 300% 300%;
+
   animation: chromeFlow 12s linear infinite;
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 20%,
+    black 80%,
+    transparent
+  );
 
   mask-image: linear-gradient(
     to bottom,
@@ -198,14 +217,13 @@ body {
   inset: 0;
   opacity: 0;
 
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0px,
-      transparent 15px,
-      #ff168d 16px,
-      transparent 19px
-    );
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 15px,
+    #ff168d 16px,
+    transparent 19px
+  );
 
   animation: signalBreak 8s steps(1) infinite;
 }
@@ -218,6 +236,7 @@ body {
   from {
     transform: translate(-5%, -5%) scale(1);
   }
+
   to {
     transform: translate(35%, 30%) scale(1.25);
   }
@@ -227,6 +246,7 @@ body {
   from {
     transform: translate(10%, 5%) scale(1.1);
   }
+
   to {
     transform: translate(-35%, -25%) scale(.9);
   }
@@ -236,27 +256,20 @@ body {
   from {
     transform: translate(-15%, 10%) scale(.8);
   }
+
   to {
     transform: translate(20%, -20%) scale(1.2);
   }
 }
 
 @keyframes glowPulse {
-  from {
-    opacity: .05;
-  }
-  to {
-    opacity: .22;
-  }
+  from { opacity: .05; }
+  to { opacity: .22; }
 }
 
 @keyframes chromeFlow {
-  from {
-    background-position: 0% 50%;
-  }
-  to {
-    background-position: 100% 50%;
-  }
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
 }
 
 @keyframes noiseMove {
@@ -272,14 +285,17 @@ body {
     opacity: 0;
     transform: translateX(0);
   }
+
   91% {
     opacity: .30;
     transform: translateX(10px);
   }
+
   92% {
     opacity: .08;
     transform: translateX(-15px);
   }
+
   94% {
     opacity: .20;
     transform: translateX(5px);
@@ -316,9 +332,12 @@ header {
 .status {
   color: var(--pink);
   text-shadow: 0 0 10px #ff168d88;
+  white-space: nowrap;
 }
 
-/* HERO */
+/* =================================
+   HERO
+================================= */
 
 .hero {
   position: relative;
@@ -343,7 +362,19 @@ header {
   background-position: center;
 
   filter: grayscale(65%) contrast(1.25);
+
   border: 1px solid #777782;
+}
+
+.hero::before {
+  content: "● LIVE TRANSMISSION";
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  color: var(--pink);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px var(--pink);
 }
 
 .hero::after {
@@ -357,7 +388,9 @@ header {
   text-shadow: 0 0 10px var(--pink);
 }
 
-/* TYPOGRAPHY */
+/* =================================
+   TYPOGRAPHY
+================================= */
 
 h1 {
   font-size: clamp(55px, 12vw, 105px);
@@ -381,6 +414,7 @@ h1 {
   font-size: 11px;
   color: #a7a7b0;
   letter-spacing: 3px;
+  line-height: 1.8;
 }
 
 hr {
@@ -390,7 +424,9 @@ hr {
   box-shadow: 0 1px 8px #ff168d22;
 }
 
-/* TRACKLIST */
+/* =================================
+   TRACKLIST
+================================= */
 
 h2 {
   font-size: 12px;
@@ -400,22 +436,78 @@ h2 {
 }
 
 .track {
+  position: relative;
   padding: 17px 0;
-  border-bottom: 1px solid #34343b;
+  border-bottom: 1px solid var(--line);
+  transition: border-color .2s ease;
+}
+
+.track:hover {
+  border-bottom-color: #a52a70;
+}
+
+.track-info {
+  flex: 1;
+  min-width: 0;
 }
 
 .track strong {
   color: #e6e6eb;
   letter-spacing: 1px;
+  font-size: 12px;
 }
 
 .track small {
   display: block;
   color: #92929c;
   margin-top: 6px;
+  font-size: 10px;
+  letter-spacing: 1px;
 }
 
-/* BUTTONS */
+/* =================================
+   AUDIO EQUALIZER
+================================= */
+
+.equalizer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 35px;
+  height: 22px;
+  opacity: .25;
+  flex-shrink: 0;
+}
+
+.equalizer i {
+  display: block;
+  width: 3px;
+  height: 4px;
+  background: var(--pink);
+}
+
+.track.playing .equalizer {
+  opacity: 1;
+}
+
+.track.playing .equalizer i {
+  animation: frequency .45s ease-in-out infinite alternate;
+}
+
+.equalizer i:nth-child(2) { animation-delay: .15s; }
+.equalizer i:nth-child(3) { animation-delay: .3s; }
+.equalizer i:nth-child(4) { animation-delay: .1s; }
+.equalizer i:nth-child(5) { animation-delay: .25s; }
+
+@keyframes frequency {
+  from { height: 3px; }
+  to { height: 21px; }
+}
+
+/* =================================
+   BUTTONS
+================================= */
 
 button {
   background: var(--pink);
@@ -428,6 +520,7 @@ button {
   cursor: pointer;
   letter-spacing: 1px;
   transition: .2s ease;
+  flex-shrink: 0;
 }
 
 button:hover {
@@ -443,18 +536,28 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
-/* FOOTER */
+button:disabled {
+  cursor: wait;
+  opacity: .65;
+  transform: none;
+}
+
+/* =================================
+   FOOTER
+================================= */
 
 footer {
   margin-top: 50px;
   font-size: 10px;
   color: #888891;
   letter-spacing: 1px;
+  flex-wrap: wrap;
 }
 
 a {
   color: var(--pink);
   text-decoration: none;
+  transition: color .2s ease;
 }
 
 a:hover {
@@ -462,17 +565,44 @@ a:hover {
   text-shadow: 0 0 8px var(--pink);
 }
 
+.credit {
+  width: 100%;
+  margin-top: 12px;
+  color: #55555f;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+/* =================================
+   AUDIO STATUS
+================================= */
+
+.audio-status {
+  min-height: 14px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.audio-status.error {
+  color: var(--pink);
+}
+
 /* =================================
    RESPONSIVE
 ================================= */
 
-@media(max-width: 500px) {
+@media (max-width: 500px) {
   main {
     padding: 25px 17px;
   }
 
   .hero {
     height: 210px;
+    margin-top: 45px;
   }
 
   h1 {
@@ -483,23 +613,53 @@ a:hover {
     filter: blur(65px);
   }
 
+  header {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .track {
+    gap: 10px;
+  }
+
+  .track strong {
+    font-size: 10px;
+  }
+
+  .equalizer {
+    width: 27px;
+  }
+
   footer {
-    flex-wrap: wrap;
+    gap: 14px;
   }
 }
 
-/* REDUCED MOTION */
+/* =================================
+   REDUCED MOTION
+================================= */
 
-@media(prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .light,
   .chrome-grid,
   .noise,
-  .signal-glitch {
+  .signal-glitch,
+  .track.playing .equalizer i {
     animation: none !important;
   }
 
-  button {
+  button,
+  a,
+  .track {
     transition: none;
+  }
+
+  .track.playing .equalizer i {
+    height: 12px;
   }
 }
 </style>
@@ -507,9 +667,12 @@ a:hover {
 
 <body>
 
-<!-- ANIMATED BACKGROUND -->
+<!-- =================================
+     ANIMATED BACKGROUND
+================================= -->
 
 <div class="signal-bg" aria-hidden="true">
+
   <div class="light light-one"></div>
   <div class="light light-two"></div>
   <div class="light light-three"></div>
@@ -519,123 +682,309 @@ a:hover {
   <div class="scanlines"></div>
   <div class="noise"></div>
   <div class="signal-glitch"></div>
+
 </div>
 
-<!-- MAIN CONTENT -->
+<!-- =================================
+     MAIN CONTENT
+================================= -->
 
 <main>
 
-<header>
-  <span>KIRI® / SOUND ARCHIVE</span>
-  <span class="status">● SYSTEM ONLINE</span>
-</header>
+  <header>
+    <span>KIRI® / SOUND ARCHIVE</span>
+    <span class="status">● SYSTEM ONLINE</span>
+  </header>
 
-<section class="hero"></section>
+  <!-- HERO -->
 
-<h1>KIRI <span class="jp">霧</span></h1>
+  <section class="hero" aria-label="KIRI Tokyo visual archive"></section>
 
-<p class="sub">
-  BEATS FROM THE OTHER SIDE OF TOKYO.
-</p>
+  <!-- IDENTITY -->
 
-<p class="sub">
-  35°38'N / 139°39'E — SETAGAYA, JP
-</p>
+  <h1>KIRI <span class="jp">霧</span></h1>
 
-<hr>
+  <p class="sub">
+    BEATS FROM THE OTHER SIDE OF TOKYO.
+  </p>
 
-<h2>SELECTED TAPES / 2026</h2>
+  <p class="sub">
+    35°38'N / 139°39'E — SETAGAYA, JP
+  </p>
 
-<div class="track">
-  <div>
-    <strong>001 — LAST TRAIN HOME</strong>
-    <small>86 BPM / BOOM BAP</small>
-  </div>
-  <button onclick="play('audio/track01.mp3',this)">PLAY</button>
-</div>
+  <hr>
 
-<div class="track">
-  <div>
-    <strong>002 — CONCRETE GARDEN</strong>
-    <small>74 BPM / LO-FI</small>
-  </div>
-  <button onclick="play('audio/track02.mp3',this)">PLAY</button>
-</div>
+  <!-- TRACKLIST -->
 
-<div class="track">
-  <div>
-    <strong>003 — AFTER 2:17 AM</strong>
-    <small>92 BPM / EXPERIMENTAL</small>
-  </div>
-  <button onclick="play('audio/track03.mp3',this)">PLAY</button>
-</div>
+  <section aria-labelledby="track-heading">
 
-<audio id="player" preload="none"></audio>
+    <h2 id="track-heading">SELECTED TAPES / 2026</h2>
 
-<hr>
+    <div class="track">
 
-<footer>
-  <span>INDEPENDENTLY PRODUCED / TOKYO</span>
-  <a href="mailto:beats@kiri.jp">CONTACT ↗</a>
-  <span>© KIRI 2026</span>
-</footer>
+      <div class="track-info">
+        <strong>001 — LAST TRAIN HOME</strong>
+        <small>86 BPM / BOOM BAP</small>
+      </div>
+
+      <div class="equalizer" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+
+      <button type="button" data-audio="audio/track01.mp3">
+        PLAY
+      </button>
+
+    </div>
+
+    <div class="track">
+
+      <div class="track-info">
+        <strong>002 — CONCRETE GARDEN</strong>
+        <small>74 BPM / LO-FI</small>
+      </div>
+
+      <div class="equalizer" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+
+      <button type="button" data-audio="audio/track02.mp3">
+        PLAY
+      </button>
+
+    </div>
+
+    <div class="track">
+
+      <div class="track-info">
+        <strong>003 — AFTER 2:17 AM</strong>
+        <small>92 BPM / EXPERIMENTAL</small>
+      </div>
+
+      <div class="equalizer" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+
+      <button type="button" data-audio="audio/track03.mp3">
+        PLAY
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- AUDIO PLAYER -->
+
+  <audio id="player" preload="none"></audio>
+
+  <p
+    class="audio-status"
+    id="audio-status"
+    role="status"
+    aria-live="polite"
+  >
+    SELECT A TRACK TO BEGIN TRANSMISSION.
+  </p>
+
+  <hr>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <span>INDEPENDENTLY PRODUCED / TOKYO</span>
+
+    <a href="mailto:beats@kiri.jp">
+      CONTACT ↗
+    </a>
+
+    <span>© KIRI 2026</span>
+
+    <span class="credit">
+      DESIGNED & DEVELOPED BY N9 STUDIO
+    </span>
+
+  </footer>
 
 </main>
 
-<!-- AUDIO PLAYER -->
+<!-- =================================
+     AUDIO PLAYER SYSTEM
+================================= -->
 
 <script>
 const player = document.getElementById('player');
-let active = null;
 
-function resetButtons() {
-  document.querySelectorAll('.track button')
-    .forEach(button => button.textContent = 'PLAY');
+const buttons = [
+  ...document.querySelectorAll('.track button')
+];
+
+const status = document.getElementById('audio-status');
+
+let activeButton = null;
+let loadingButton = null;
+
+/* RESET TRACKS */
+
+function resetTracks() {
+  document.querySelectorAll('.track').forEach(track => {
+    track.classList.remove('playing');
+  });
+
+  buttons.forEach(button => {
+    button.textContent = 'PLAY';
+    button.disabled = false;
+  });
 }
 
-function play(file, button) {
+/* STATUS */
 
-  if (active === button && !player.paused) {
+function setStatus(message, isError = false) {
+  status.textContent = message;
+  status.classList.toggle('error', isError);
+}
+
+/* PLAY TRACK */
+
+async function playTrack(button) {
+
+  const file = button.dataset.audio;
+
+  if (!file) return;
+
+  /* PAUSE CURRENT TRACK */
+
+  if (activeButton === button && !player.paused) {
     player.pause();
-    button.textContent = 'PLAY';
     return;
   }
 
-  resetButtons();
+  /* SWITCH TRACK */
 
-  if (player.src !== new URL(file, location.href).href) {
+  if (activeButton !== button) {
+    player.pause();
+    player.currentTime = 0;
+
+    resetTracks();
+
+    activeButton = button;
     player.src = file;
   }
 
-  active = button;
+  button.disabled = true;
+  button.textContent = 'LOADING';
 
-  player.play()
-    .then(() => {
-      button.textContent = 'PAUSE';
-    })
-    .catch(() => {
-      button.textContent = 'RETRY';
-      console.error('Audio could not be played:', file);
-    });
+  loadingButton = button;
+
+  setStatus('CONNECTING TO AUDIO SOURCE...');
+
+  try {
+
+    await player.play();
+
+    button.disabled = false;
+    button.textContent = 'PAUSE';
+
+    setStatus('NOW PLAYING / ' + file.split('/').pop());
+
+  } catch (error) {
+
+    button.disabled = false;
+    button.textContent = 'RETRY';
+
+    setStatus(
+      'AUDIO UNAVAILABLE / CHECK FILE SOURCE',
+      true
+    );
+
+    console.error('KIRI audio error:', error);
+
+  } finally {
+
+    if (loadingButton === button) {
+      loadingButton = null;
+    }
+
+  }
 }
 
-player.addEventListener('ended', () => {
-  resetButtons();
-  active = null;
+/* BUTTON EVENTS */
+
+buttons.forEach(button => {
+  button.addEventListener('click', () => {
+    playTrack(button);
+  });
 });
 
-player.addEventListener('pause', () => {
-  if (active && player.ended === false) {
-    active.textContent = 'PLAY';
-  }
-});
+/* PLAY EVENT */
 
 player.addEventListener('play', () => {
-  if (active) {
-    resetButtons();
-    active.textContent = 'PAUSE';
+
+  resetTracks();
+
+  if (activeButton) {
+
+    activeButton.closest('.track').classList.add('playing');
+
+    activeButton.textContent = 'PAUSE';
+    activeButton.disabled = false;
+
   }
+
 });
+
+/* PAUSE EVENT */
+
+player.addEventListener('pause', () => {
+
+  if (activeButton) {
+
+    activeButton.closest('.track').classList.remove('playing');
+
+    activeButton.textContent = 'PLAY';
+    activeButton.disabled = false;
+
+  }
+
+});
+
+/* TRACK ENDED */
+
+player.addEventListener('ended', () => {
+
+  resetTracks();
+
+  activeButton = null;
+
+  setStatus('TRANSMISSION COMPLETE / SELECT ANOTHER TRACK.');
+
+});
+
+/* AUDIO ERROR */
+
+player.addEventListener('error', () => {
+
+  if (!activeButton) return;
+
+  activeButton.textContent = 'RETRY';
+  activeButton.disabled = false;
+
+  activeButton.closest('.track').classList.remove('playing');
+
+  setStatus('SIGNAL LOST / AUDIO FILE NOT FOUND.', true);
+
+});
+
+/* LOADING */
+
+player.addEventListener('waiting', () => {
+
+  if (activeButton) {
+    setStatus('BUFFERING AUDIO TRANSMISSION...');
+  }
+
+});
+
 </script>
 
 </body>
