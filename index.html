@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#09090c">
-
 <meta name="description" content="KIRI Sound Archive. Independent beats from Setagaya, Tokyo.">
 
 <title>KIRI — Sound Archive</title>
@@ -163,7 +162,6 @@ body {
     );
 
   background-size: 300% 300%;
-
   animation: chromeFlow 12s linear infinite;
 
   -webkit-mask-image: linear-gradient(
@@ -233,33 +231,18 @@ body {
 ================================= */
 
 @keyframes driftOne {
-  from {
-    transform: translate(-5%, -5%) scale(1);
-  }
-
-  to {
-    transform: translate(35%, 30%) scale(1.25);
-  }
+  from { transform: translate(-5%, -5%) scale(1); }
+  to { transform: translate(35%, 30%) scale(1.25); }
 }
 
 @keyframes driftTwo {
-  from {
-    transform: translate(10%, 5%) scale(1.1);
-  }
-
-  to {
-    transform: translate(-35%, -25%) scale(.9);
-  }
+  from { transform: translate(10%, 5%) scale(1.1); }
+  to { transform: translate(-35%, -25%) scale(.9); }
 }
 
 @keyframes driftThree {
-  from {
-    transform: translate(-15%, 10%) scale(.8);
-  }
-
-  to {
-    transform: translate(20%, -20%) scale(1.2);
-  }
+  from { transform: translate(-15%, 10%) scale(.8); }
+  to { transform: translate(20%, -20%) scale(1.2); }
 }
 
 @keyframes glowPulse {
@@ -336,54 +319,73 @@ header {
 }
 
 /* =================================
-   HERO
+   HERO IMAGE
 ================================= */
 
 .hero {
   position: relative;
   margin-top: 65px;
+  width: 100%;
   height: 290px;
   overflow: hidden;
+  background: #15151d;
+  border: 1px solid #777782;
+  isolation: isolate;
+}
 
-  background:
-    linear-gradient(
-      0deg,
-      #09090c 0%,
-      transparent 70%
-    ),
-    linear-gradient(
-      135deg,
-      #27101f,
-      #15151d
-    ),
-      url('tokyo-night.jpeg') center/cover;
-  background-size: cover;
-  background-position: center;
+.hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
 
   filter: grayscale(65%) contrast(1.25);
-
-  border: 1px solid #777782;
+  opacity: 1;
 }
 
 .hero::before {
-  content: "● LIVE TRANSMISSION";
+  content: "";
   position: absolute;
-  top: 15px;
-  right: 15px;
-  color: var(--pink);
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-shadow: 0 0 10px var(--pink);
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(9, 9, 12, .05) 0%,
+    rgba(9, 9, 12, .08) 45%,
+    rgba(9, 9, 12, .90) 100%
+  );
 }
 
 .hero::after {
   content: "KIRI / TOKYO / 2004";
   position: absolute;
+  z-index: 1;
   bottom: 15px;
   left: 15px;
+
   font-size: 10px;
   letter-spacing: 3px;
   color: white;
+  text-shadow: 0 0 10px var(--pink);
+}
+
+.hero-label {
+  position: absolute;
+  z-index: 1;
+  top: 15px;
+  right: 15px;
+
+  color: var(--pink);
+  font-size: 9px;
+  letter-spacing: 2px;
   text-shadow: 0 0 10px var(--pink);
 }
 
@@ -671,7 +673,6 @@ a:hover {
 ================================= -->
 
 <div class="signal-bg" aria-hidden="true">
-
   <div class="light light-one"></div>
   <div class="light light-two"></div>
   <div class="light light-three"></div>
@@ -681,7 +682,6 @@ a:hover {
   <div class="scanlines"></div>
   <div class="noise"></div>
   <div class="signal-glitch"></div>
-
 </div>
 
 <!-- =================================
@@ -695,9 +695,21 @@ a:hover {
     <span class="status">● SYSTEM ONLINE</span>
   </header>
 
-  <!-- HERO -->
+  <!-- HERO IMAGE -->
 
-  <section class="hero" aria-label="KIRI Tokyo visual archive"></section>
+  <section class="hero" aria-label="KIRI Tokyo visual archive">
+
+    <img
+      class="hero-image"
+      src="./tokyo-night.jpeg"
+      alt="Tokyo at night"
+      fetchpriority="high"
+      onerror="this.style.display='none'; console.error('KIRI: tokyo-night.jpeg could not be loaded.');"
+    >
+
+    <span class="hero-label">● LIVE TRANSMISSION</span>
+
+  </section>
 
   <!-- IDENTITY -->
 
@@ -720,7 +732,6 @@ a:hover {
     <h2 id="track-heading">SELECTED TAPES / 2026</h2>
 
     <div class="track">
-
       <div class="track-info">
         <strong>001 — LAST TRAIN HOME</strong>
         <small>86 BPM / BOOM BAP</small>
@@ -733,11 +744,9 @@ a:hover {
       <button type="button" data-audio="audio/track01.mp3">
         PLAY
       </button>
-
     </div>
 
     <div class="track">
-
       <div class="track-info">
         <strong>002 — CONCRETE GARDEN</strong>
         <small>74 BPM / LO-FI</small>
@@ -750,11 +759,9 @@ a:hover {
       <button type="button" data-audio="audio/track02.mp3">
         PLAY
       </button>
-
     </div>
 
     <div class="track">
-
       <div class="track-info">
         <strong>003 — AFTER 2:17 AM</strong>
         <small>92 BPM / EXPERIMENTAL</small>
@@ -767,7 +774,6 @@ a:hover {
       <button type="button" data-audio="audio/track03.mp3">
         PLAY
       </button>
-
     </div>
 
   </section>
@@ -790,7 +796,6 @@ a:hover {
   <!-- FOOTER -->
 
   <footer>
-
     <span>INDEPENDENTLY PRODUCED / TOKYO</span>
 
     <a href="mailto:beats@kiri.jp">
@@ -802,7 +807,6 @@ a:hover {
     <span class="credit">
       DESIGNED & DEVELOPED BY N9 STUDIO
     </span>
-
   </footer>
 
 </main>
@@ -813,17 +817,15 @@ a:hover {
 
 <script>
 const player = document.getElementById('player');
-
-const buttons = [
-  ...document.querySelectorAll('.track button')
-];
-
+const buttons = [...document.querySelectorAll('.track button')];
 const status = document.getElementById('audio-status');
 
 let activeButton = null;
-let loadingButton = null;
+let requestId = 0;
 
-/* RESET TRACKS */
+/* =================================
+   RESET TRACKS
+================================= */
 
 function resetTracks() {
   document.querySelectorAll('.track').forEach(track => {
@@ -836,14 +838,18 @@ function resetTracks() {
   });
 }
 
-/* STATUS */
+/* =================================
+   STATUS
+================================= */
 
 function setStatus(message, isError = false) {
   status.textContent = message;
   status.classList.toggle('error', isError);
 }
 
-/* PLAY TRACK */
+/* =================================
+   PLAY TRACK
+================================= */
 
 async function playTrack(button) {
 
@@ -851,18 +857,21 @@ async function playTrack(button) {
 
   if (!file) return;
 
-  /* PAUSE CURRENT TRACK */
+  /* PAUSE ACTIVE TRACK */
 
   if (activeButton === button && !player.paused) {
     player.pause();
     return;
   }
 
-  /* SWITCH TRACK */
+  /* NEW TRACK */
+
+  const currentRequest = ++requestId;
 
   if (activeButton !== button) {
     player.pause();
-    player.currentTime = 0;
+    player.removeAttribute('src');
+    player.load();
 
     resetTracks();
 
@@ -873,13 +882,13 @@ async function playTrack(button) {
   button.disabled = true;
   button.textContent = 'LOADING';
 
-  loadingButton = button;
-
   setStatus('CONNECTING TO AUDIO SOURCE...');
 
   try {
 
     await player.play();
+
+    if (currentRequest !== requestId) return;
 
     button.disabled = false;
     button.textContent = 'PAUSE';
@@ -888,26 +897,22 @@ async function playTrack(button) {
 
   } catch (error) {
 
+    if (currentRequest !== requestId) return;
+
     button.disabled = false;
     button.textContent = 'RETRY';
 
-    setStatus(
-      'AUDIO UNAVAILABLE / CHECK FILE SOURCE',
-      true
-    );
+    setStatus('AUDIO UNAVAILABLE / CHECK FILE SOURCE', true);
 
     console.error('KIRI audio error:', error);
 
-  } finally {
-
-    if (loadingButton === button) {
-      loadingButton = null;
-    }
-
   }
+
 }
 
-/* BUTTON EVENTS */
+/* =================================
+   BUTTON EVENTS
+================================= */
 
 buttons.forEach(button => {
   button.addEventListener('click', () => {
@@ -915,51 +920,54 @@ buttons.forEach(button => {
   });
 });
 
-/* PLAY EVENT */
+/* =================================
+   PLAY EVENT
+================================= */
 
 player.addEventListener('play', () => {
 
   resetTracks();
 
   if (activeButton) {
-
     activeButton.closest('.track').classList.add('playing');
-
     activeButton.textContent = 'PAUSE';
     activeButton.disabled = false;
-
   }
 
 });
 
-/* PAUSE EVENT */
+/* =================================
+   PAUSE EVENT
+================================= */
 
 player.addEventListener('pause', () => {
 
   if (activeButton) {
-
     activeButton.closest('.track').classList.remove('playing');
-
     activeButton.textContent = 'PLAY';
     activeButton.disabled = false;
-
   }
 
 });
 
-/* TRACK ENDED */
+/* =================================
+   TRACK ENDED
+================================= */
 
 player.addEventListener('ended', () => {
 
-  resetTracks();
+  requestId++;
 
+  resetTracks();
   activeButton = null;
 
   setStatus('TRANSMISSION COMPLETE / SELECT ANOTHER TRACK.');
 
 });
 
-/* AUDIO ERROR */
+/* =================================
+   AUDIO ERROR
+================================= */
 
 player.addEventListener('error', () => {
 
@@ -974,12 +982,22 @@ player.addEventListener('error', () => {
 
 });
 
-/* LOADING */
+/* =================================
+   BUFFERING
+================================= */
 
 player.addEventListener('waiting', () => {
 
   if (activeButton) {
     setStatus('BUFFERING AUDIO TRANSMISSION...');
+  }
+
+});
+
+player.addEventListener('playing', () => {
+
+  if (activeButton) {
+    setStatus('NOW PLAYING / ' + activeButton.dataset.audio.split('/').pop());
   }
 
 });
